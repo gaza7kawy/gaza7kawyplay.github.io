@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكاوي غزة (Gaza7kawy) | مغامرة الآثار والتراث (8–16 سنة)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & HERITAGE PALETTE (SANDSTONE, OLIVE, DEEP TEAL, GOLD)
+       ========================================================================= */
+    :root {
+      --sand-bg: #f6efe2;
+      --sand-warm: #ebd9bd;
+      --card-surface: #fffdf9;
+      --sand-border: #d4bc92;
+      --ink-primary: #241d16;
+      --ink-secondary: #5c5043;
+      --teal-deep: #136f7d;
+      --teal-dark: #0c4d57;
+      --teal-soft: #e0f2f4;
+      --gold-warm: #d98a14;
+      --gold-dark: #9c5f06;
+      --gold-soft: #fef3c7;
+      --olive-main: #4a7c2c;
+      --olive-dark: #33571d;
+      --olive-soft: #e6f4dd;
+      --crimson-tatreez: #b91c3c;
+      --crimson-soft: #ffe4e9;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--sand-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 138, 20, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 88% 18%, rgba(19, 111, 125, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(74, 124, 44, 0.06) 0%, transparent 45%);
+      color: var(--ink-primary);
+      font-family: "Cairo", "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* Tactile Heritage Buttons */
+    .h-btn {
+      font-family: inherit;
+      border: 2px solid transparent;
+      border-bottom-width: 4px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.09s ease, border-bottom-width 0.09s ease, filter 0.14s ease, background-color 0.14s ease;
+      user-select: none;
+    }
+
+    .h-btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+    }
+
+    .h-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .h-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-teal {
+      background-color: var(--teal-deep);
+      border-color: var(--teal-dark);
+      color: #ffffff;
+    }
+
+    .btn-olive {
+      background-color: var(--olive-main);
+      border-color: var(--olive-dark);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background-color: var(--gold-warm);
+      border-color: var(--gold-dark);
+      color: #ffffff;
+    }
+
+    .btn-crimson {
+      background-color: var(--crimson-tatreez);
+      border-color: #7f1128;
+      color: #ffffff;
+    }
+
+    .btn-sand {
+      background-color: var(--sand-warm);
+      border-color: var(--sand-border);
+      color: var(--ink-primary);
+    }
+
+    .btn-surface {
+      background-color: var(--card-surface);
+      border-color: var(--sand-border);
+      color: var(--ink-primary);
+    }
+
+    .h-card {
+      background-color: var(--card-surface);
+      border: 2px solid var(--sand-border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 4px 0 rgba(180, 152, 106, 0.28);
+    }
+
+    /* Phoenix Mascot Animations */
+    @keyframes phoenixFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+
+    @keyframes phoenixCheer {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      35% { transform: translateY(-9px) scale(1.06); }
+      70% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    @keyframes nudgeShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .phoenix-float { animation: phoenixFloat 3.2s ease-in-out infinite; }
+    .phoenix-cheer { animation: phoenixCheer 0.9s ease-in-out infinite; }
+    .nudge-shake { animation: nudgeShake 0.35s ease-in-out; }
+
+    /* Custom Scrollbar for horizontal nav pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { height: 5px; }
+    .no-scrollbar::-webkit-scrollbar-thumb { background: var(--sand-border); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       2. TOP HUD BAR (BRAND, MODE SWITCHER, SCORE & AUDIO)
+       ======================================================================= -->
+  <header class="sticky top-0 z-30 border-b-2 border-[#d4bc92] bg-[#fffdf9]/95 backdrop-blur-sm px-3 py-2.5 shadow-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Button -->
+      <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 text-right focus:outline-none">
+        <svg width="46" height="46" viewBox="0 0 64 64" class="shrink-0" aria-label="شعار حكاوي غزة">
+          <defs>
+            <linearGradient id="gazaBrandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#198796" />
+              <stop offset="100%" stop-color="#0c4d57" />
+            </linearGradient>
+            <linearGradient id="archGoldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#c27803" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#gazaBrandGrad)" stroke="#093b43" stroke-width="2.5" />
+          <!-- Stone arch motif -->
+          <path d="M14 46 L14 29 Q32 13 50 29 L50 46 Z" fill="url(#archGoldGrad)" stroke="#fffdf9" stroke-width="2" />
+          <path d="M24 46 L24 34 Q32 26 40 34 L40 46 Z" fill="#0c4d57" />
+          <!-- Tatreez diamond accent -->
+          <polygon points="32,8 35,12 32,16 29,12" fill="#fde68a" />
+          <path d="M12 51 Q22 47 32 51 T52 51" stroke="#fde68a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-black tracking-tight text-[#241d16]">حكاوي غزة</span>
+            <span class="rounded-full border border-[#d98a14] bg-[#fef3c7] px-2 py-0.5 text-[11px] font-extrabold text-[#9c5f06]">Gaza7kawy</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#136f7d]">مغامرة الآثار والحرف والتطريز (8–16 سنة)</p>
+        </div>
+      </button>
+
+      <!-- Stats & Quick Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 rounded-xl border-2 border-[#f3c677] bg-[#fef3c7] px-2.5 py-1 text-xs font-black text-[#9c5f06]" title="نقاط الاستكشاف">
+          <span>🪙</span>
+          <span id="hud-points">0</span>
+        </div>
+        <div class="flex items-center gap-1 rounded-xl border-2 border-[#99d5de] bg-[#e0f2f4] px-2.5 py-1 text-xs font-black text-[#0c4d57]" title="المواقع والحرف المكتشفة">
+          <span>🏛️</span>
+          <span id="hud-progress">0/15</span>
+        </div>
+        <div class="flex items-center gap-1 rounded-xl border-2 border-[#c2dfad] bg-[#e6f4dd] px-2.5 py-1 text-xs font-black text-[#33571d]" title="الأوسمة المكتسبة">
+          <span>🏅</span>
+          <span id="hud-badges">0</span>
+        </div>
+        <button type="button" id="open-archive-btn" class="h-btn btn-sand px-2.5 py-1.5 text-xs">
+          <span>🖼️</span>
+          <span class="hidden sm:inline">أرشيف الصور</span>
+        </button>
+        <button type="button" id="toggle-sound-btn" class="h-btn btn-surface px-2.5 py-1.5 text-xs" title="تشغيل أو كتم الصوت">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       3. MAIN WORKSPACE CONTAINER
+       ======================================================================= -->
+  <main class="mx-auto max-w-6xl px-3 py-4 sm:px-5 sm:py-6">
+    <!-- Phoenix Guide Bar ("العنقاء") + Age Mode Switcher -->
+    <section class="h-card mb-5 p-4 sm:p-5">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <button
+            type="button"
+            id="phoenix-avatar-btn"
+            class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-[#d98a14] bg-gradient-to-b from-[#fffbeb] to-[#fde68a] p-1.5 shadow-inner transition hover:scale-105"
+            title="اضغط للتحدث مع العنقاء"
+          >
+            <div id="phoenix-svg-slot" class="h-full w-full"></div>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="mb-1 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1 rounded-full border border-[#d98a14] bg-[#fef3c7] px-2.5 py-0.5 text-xs font-black text-[#9c5f06]">
+                <span>🔥</span>
+                <span>العنقاء • مرشدة حكاوي غزة</span>
+              </span>
+              <span id="active-age-badge" class="inline-flex items-center rounded-full border border-[#136f7d]/30 bg-[#e0f2f4] px-2.5 py-0.5 text-xs font-extrabold text-[#0c4d57]">
+                مستوى المستكشف (8–11 سنة)
+              </span>
+            </div>
+            <p id="phoenix-speech" class="text-sm sm:text-[15px] font-extrabold leading-relaxed text-[#241d16]">
+              أهلاً بك يا بطل حكاوي غزة! اختر أي معلم من معالم غزة الموثقة أو رمزاً من التطريز وحرف الفخار والنول لنبدأ رحلتنا معاً.
+            </p>
+          </div>
+        </div>
+
+        <!-- Age Mode Toggle (Explorer 8-11 vs Researcher 12-16) -->
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-1.5 shrink-0">
+          <span class="text-[11px] font-extrabold text-[#5c5043]">اختر مستوى التحدي والشرح:</span>
+          <div class="inline-flex rounded-xl border-2 border-[#d4bc92] bg-[#ebd9bd] p-1">
+            <button type="button" id="mode-explorer-btn" class="h-btn btn-teal rounded-lg px-3 py-1.5 text-xs">
+              مستكشف (8–11)
+            </button>
+            <button type="button" id="mode-researcher-btn" class="h-btn btn-sand rounded-lg px-3 py-1.5 text-xs">
+              باحث أثري (12–16)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1.5" aria-label="أقسام اللعبة">
+      <button type="button" data-tab="landmarks" class="nav-tab h-btn btn-teal whitespace-nowrap px-4 py-2 text-xs sm:text-sm">
+        <span>🏛️</span>
+        <span>معالم غزة الموثقة (9)</span>
+      </button>
+      <button type="button" data-tab="tatreez" class="nav-tab h-btn btn-surface whitespace-nowrap px-4 py-2 text-xs sm:text-sm">
+        <span>🧵</span>
+        <span>رموز التطريز ومدلولاتها (4)</span>
+      </button>
+      <button type="button" data-tab="crafts" class="nav-tab h-btn btn-surface whitespace-nowrap px-4 py-2 text-xs sm:text-sm">
+        <span>🏺</span>
+        <span>حرف النول والفخار (2)</span>
+      </button>
+      <button type="button" data-tab="games" class="nav-tab h-btn btn-surface whitespace-nowrap px-4 py-2 text-xs sm:text-sm">
+        <span>🎮</span>
+        <span>ساحة الألعاب والتحديات</span>
+      </button>
+    </nav>
+
+    <!-- Dynamic View Container -->
+    <div id="view-container"></div>
+  </main>
+
+  <!-- =======================================================================
+       4. DETAIL & MINI-GAME MODAL ("بطاقة الاستكشاف والتحدي")
+       ======================================================================= -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#241d16]/65 p-3 sm:p-5 backdrop-blur-[2px]" role="dialog" aria-modal="true">
+    <div class="h-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto p-4 sm:p-6">
+      <div class="mb-4 flex items-center justify-between gap-2 border-b-2 border-[#ebd9bd] pb-3">
+        <div class="flex items-center gap-2">
+          <span id="modal-category-pill" class="rounded-full bg-[#e0f2f4] px-3 py-1 text-xs font-black text-[#0c4d57]">معلم تاريخي</span>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-black text-[#241d16]"></h2>
+        </div>
+        <button type="button" id="close-detail-modal" class="h-btn btn-sand px-3 py-1 text-sm" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       5. IMAGE ARCHIVE & MEDIA MAPPER MODAL
+       ======================================================================= -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#241d16]/65 p-3 sm:p-5 backdrop-blur-[2px]" role="dialog" aria-modal="true">
+    <div class="h-card relative max-h-[90vh] w-full max-w-4xl overflow-y-auto p-4 sm:p-6">
+      <div class="mb-3 flex items-center justify-between gap-2 border-b-2 border-[#ebd9bd] pb-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-[#241d16]">🖼️ ربط ومعاينة صور أرشيف حكاوي غزة</h2>
+          <p class="text-xs font-bold text-[#5c5043]">
+            يمكنك هنا ربط ملفات أو روابط صورك الحقيقية (مثل <span dir="ltr">IMG_3309.heic</span> أو <span dir="ltr">IMG_0485.jpeg</span>) أو رفع صور من جهازك لتظهر في البطاقات إلى جانب الرسومات المعمارية الموثقة.
+          </p>
+        </div>
+        <button type="button" id="close-archive-modal" class="h-btn btn-sand px-3 py-1 text-sm" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="archive-list" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#ebd9bd] pt-3">
+        <button type="button" id="reset-archive-links-btn" class="h-btn btn-sand px-3.5 py-2 text-xs">
+          استعادة الروابط الافتراضية
+        </button>
+        <button type="button" id="save-archive-done-btn" class="h-btn btn-olive px-5 py-2 text-xs sm:text-sm">
+          حفظ وإغلاق ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       6. TOAST NOTIFICATION BANNER (NO BROWSER alert())
+       ======================================================================= -->
+  <div id="toast-banner" class="fixed bottom-4 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-2xl border-2 border-[#0c4d57] bg-[#136f7d] px-4 py-2.5 text-xs sm:text-sm font-black text-white shadow-xl">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       7. SOUND EFFECTS ENGINE (WEB AUDIO API - NO EXTERNAL AUDIO URLS)
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      ensureCtx() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) this.ctx = new AudioContextClass();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(function () {});
+        }
+        return this.ctx;
+      },
+      tone(freq, type, duration, delay, gainPeak) {
+        try {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "sine";
+          const startAt = ctx.currentTime + (delay || 0);
+          osc.frequency.setValueAtTime(freq, startAt);
+          gain.gain.setValueAtTime(gainPeak || 0.09, startAt);
+          gain.gain.exponentialRampToValueAtTime(0.0008, startAt + (duration || 0.14));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startAt);
+          osc.stop(startAt + (duration || 0.14));
+        } catch (err) {
+          // Audio playback fallback ignored safely
+        }
+      },
+      click() { this.tone(540, "triangle", 0.06, 0, 0.06); },
+      phoenix() {
+        this.tone(620, "sine", 0.11, 0, 0.08);
+        this.tone(830, "sine", 0.15, 0.08, 0.08);
+      },
+      success() {
+        this.tone(523.25, "sine", 0.12, 0, 0.1);
+        this.tone(659.25, "sine", 0.12, 0.08, 0.1);
+        this.tone(783.99, "sine", 0.22, 0.16, 0.11);
+      },
+      oops() {
+        this.tone(250, "sawtooth", 0.13, 0, 0.06);
+        this.tone(195, "sawtooth", 0.16, 0.11, 0.06);
+      }
+    };
+
+    /* =========================================================================
+       8. VERIFIED GAZA7KAWY DATA LAYER (9 LANDMARKS + 4 TATREEZ + 2 CRAFTS)
+       ========================================================================= */
+    const VERIFIED_LANDMARKS = [
+      {
+        id: "sayyid-hashim",
+        name: "مسجد السيد هاشم",
+        defaultRef: "IMG_3309.heic",
+        location: "حي الدرج — غزة",
+        period: "تاريخ عريق وتجديدات عثمانية ومملوكية",
+        explorerSummary:
+          "يظهر في المشهد فناء رحب تحيط به عقود حجرية محمولة على أعمدة ذات تيجان منحوتة، وتبرز في الخلفية المئذنة المثمنة بشرفتها العلوية إلى جانب القبة الحجرية والرواق المقنطر على اليمين.",
+        researcherDetail:
+          "يمزج الفناء المكشوف لمسجد السيد هاشم بين المداميك الحجرية المتناوبة، والعقود المدببة المستندة إلى تيجان كلاسيكية معاد توظيفها، والمئذنة متعددة الأضلاع التي تتوجها شرفة خشبية ومظلة علوية.",
+        phoenixClue: "انظر إلى القوس الحجري الكبير في مقدمة الصورة وإلى المئذنة المثمنة ذات الشرفة العلوية في الوسط.",
+        visualFeatures: ["فناء واسع بقوس حجري في المقدمة", "مئذنة مثمنة بشرفتها العلوية", "قبة حجرية ورواق مقنطر على اليمين"],
+        question: {
+          prompt: "أي وصف يطابق بدقة مشهد مسجد السيد هاشم في الصورة الموثقة؟",
+          options: [
+            "فناء تحيط به أقواس حجرية وتبرز فيه مئذنة مثمنة بشرفتها العلوية وقبة حجرية ورواق مقنطر على اليمين",
+            "جسر معلق فوق البحر يربط بين منارتين زجاجيتين حديثتين",
+            "قاعة مغطاة بسقف خشبي مائل دون أي أقواس أو مآذن"
+          ],
+          correctIndex: 0,
+          explain: "أحسنت! يبرز الفناء المؤطر بالقوس الحجري، والمئذنة المثمنة بشرفة علوية، والقبة الحجرية، والرواق المقنطر على اليمين."
+        }
+      },
+      {
+        id: "saint-porphyrius",
+        name: "كنيسة القديس برفيريوس",
+        defaultRef: "IMG_2197.heic",
+        location: "حي الزيتون — غزة",
+        period: "تأسيس بيزنطي وترميمات تاريخية لاحقة",
+        explorerSummary:
+          "تُظهر الصورة الداخل الغني للأيقونسطاس المزدان باللون الأخضر الداكن والمذهب مع الإطارات والأيقونات يتوسطه الصليب المذهب وتتدلى سلسلة الثريا، ويعلوه السقف الأزرق العميق المزين بالرسوم الدينية.",
+        researcherDetail:
+          "يجمع الفضاء الداخلي لكنيسة القديس برفيريوس بين الجدار الأيقوني المزخرف بالذهب واللون الأخضر الداكن والصفوف المتعددة من الأيقونات، وبين القبو والسقف الأزرق المكسو باللوحات والمشاهد التصويرية.",
+        phoenixClue: "انتبه إلى السقف الأزرق المليء بالرسوم، وإلى الأيقونسطاس الأخضر والمذهب الذي يتوسطه الصليب.",
+        visualFeatures: ["أيقونسطاس مذهب وأخضر داكن مع أيقونات", "صليب مذهب في الوسط وسلسلة ثريا متدلية", "سقف أزرق عميق برسوم دينية"],
+        question: {
+          prompt: "ما الذي يميز المشهد الداخلي لكنيسة القديس برفيريوس في الصورة؟",
+          options: [
+            "سقف أزرق برسوم دينية وأيقونسطاس مذهب وأخضر داكن يتوسطه صليب",
+            "ساحة رملية مكشوفة تحت السماء دون سقف أو زخارف داخلية",
+            "ممر ضيق من الأسلاك الحديدية فقط"
+          ],
+          correctIndex: 0,
+          explain: "صحيح! يظهر الأيقونسطاس المذهب والأخضر الداكن مع الصليب والسقف الأزرق المزدان بالرسوم."
+        }
+      },
+      {
+        id: "great-omari-mosque",
+        name: "المسجد العمري الكبير",
+        defaultRef: "IMG_2570.heic",
+        location: "البلدة القديمة — غزة",
+        period: "أعرق المساجد التاريخية في غزة بطبقات معمارية متعاقبة",
+        explorerSummary:
+          "تُظهر الصورة ساحة حجرية واسعة يتقدمها رواق من ثلاثة أقواس تعلوه قبتان صغيرتان وحوض حجري في الساحة، وتعلو المئذنة على يسار الواجهة الحجرية.",
+        researcherDetail:
+          "تعكس الواجهة الحجرية والساحة المبلطة للمسجد العمري الكبير التوازن بين الرواق الأمامي ذي الأقواس الثلاثة والقبتين الصغيرتين وبين المئذنة الصاعدة على اليسار وحوض المياه الحجري في الفناء.",
+        phoenixClue: "عدّ الأقواس الثلاثة في الرواق الأمامي والقبتين الصغيرتين فوقه، وانظر إلى المئذنة على اليسار.",
+        visualFeatures: ["ساحة واسعة وحوض حجري أمام الرواق", "رواق من 3 أقواس تعلوه قبتان صغيرتان", "مئذنة مرتفعة على يسار المشهد"],
+        question: {
+          prompt: "كم قوساً يظهر في الرواق الأمامي للمسجد العمري الكبير في هذه الصورة، وأين تقع المئذنة؟",
+          options: [
+            "ثلاثة أقواس تعلوها قبتان صغيرتان، والمئذنة على يسار المشهد",
+            "قوس واحد فقط والمئذنة مقلوبة في الأسفل",
+            "خمسة أبراج معدنية دون أي رواق أو قباب"
+          ],
+          correctIndex: 0,
+          explain: "ممتاز! يظهر الرواق من ثلاثة أقواس تعلوه قبتان صغيرتان، وتعلو المئذنة على اليسار."
+        }
+      },
+      {
+        id: "gaza-municipality",
+        name: "مبنى بلدية غزة التاريخي",
+        defaultRef: "IMG_3066.heic",
+        location: "شارع عمر المختار — غزة",
+        period: "عمارة مدنية تاريخية بالحجر الرملي",
+        explorerSummary:
+          "يتميز المبنى بحجارته الرملية الدافئة وفتحاته المقوسة ذات المصاريع الخشبية، ويتقدمه درج خارجي بدرابزين معدني، وعلى اليمين يظهر مدفع فوق قاعدة حجرية وعلم فلسطين يرفرف في الأعلى.",
+        researcherDetail:
+          "تبرز الواجهة التماثل الواضح في النوافذ والمداخل المقوسة والمصاريع الخشبية، مع إضافة الدرج الخارجي المعدني والمنصة الحجرية التي تحمل المدفع التاريخي وعلم فلسطين فوق السارية.",
+        phoenixClue: "ابحث عن الدرج الخارجي الصاعد، وعن المدفع فوق القاعدة الحجرية على اليمين مع العلم في الأعلى.",
+        visualFeatures: ["حجارة رملية دافئة وفتحات مقوسة بمصاريع خشبية", "درج خارجي بدرابزين معدني", "مدفع على قاعدة حجرية وعلم فلسطين في الأعلى"],
+        question: {
+          prompt: "أي العناصر التالية تظهر بوضوح في صورة مبنى بلدية غزة التاريخي؟",
+          options: [
+            "درج خارجي بدرابزين معدني، ومدفع على قاعدة حجرية، وعلم فلسطين في الأعلى",
+            "قبة زجاجية داخلية ونافورة مثمنة وسط فناء مغطى",
+            "ممر مقنطر تصطف على جانبيه خزائن عرض الذهب"
+          ],
+          correctIndex: 0,
+          explain: "دقيق جداً! الدرج الخارجي والمدفع على قاعدته الحجرية وعلم فلسطين في الأعلى من أبرز ملامح هذه الصورة."
+        }
+      },
+      {
+        id: "bayt-dehdeh-farah",
+        name: "بيت دهدة فرح",
+        defaultRef: "IMG_0485.jpeg",
+        location: "البلدة القديمة — غزة",
+        period: "عمارة سكنية تراثية",
+        explorerSummary:
+          "يبرز في الصورة جدار حجري تعلوه «المشربية» الخشبية البارزة بمصاريعها وسقفها المموج فوق القوس السفلي، مع نباتات برية تنمو على الحجر.",
+        researcherDetail:
+          "تُعد «المشربية» الخشبية البارزة في بيت دهدة فرح عنصراً معمارياً تقليدياً يتيح التهوية وتلطيف الهواء وحجب الرؤية المباشرة، وهي بارزة فوق كتلة حجرية يظهر فيها قوس قديم ونباتات متسلقة.",
+        phoenixClue: "المكان المميز بـ «المشربية» الخشبية البارزة ذات المصاريع والسقف المموج فوق الجدار الحجري.",
+        visualFeatures: ["مشربية خشبية بارزة بمصاريع وسقف مموج", "جدار حجري بقوس سفلي", "نباتات برية تنمو على الحجارة"],
+        question: {
+          prompt: "ما اسم العنصر الخشبي البارز بمصاريعه وسقفه المموج في واجهة بيت دهدة فرح؟",
+          options: [
+            "المشربية",
+            "القبة الزجاجية المثمنة",
+            "المئذنة المثمنة"
+          ],
+          correctIndex: 0,
+          explain: "أحسنت! تُسمى البلكونة الخشبية البارزة ذات المصاريع في بيت دهدة فرح «المشربية»."
+        }
+      },
+      {
+        id: "bayt-al-daya",
+        name: "بيت الداية",
+        defaultRef: "IMG_0904.jpeg",
+        location: "البلدة القديمة — غزة",
+        period: "بيت تراثي بفناء وسقف زجاجي",
+        explorerSummary:
+          "تُظهر الصورة فناءً داخلياً محاطاً بجدران حجرية تتسلقها النباتات الخضراء، ويتوسطه حوض/نافورة مثمنة الأضلاع، ويعلوه سقف زجاجي بإطار معدني يدخل منه الضوء، وفي الخلف يظهر قوس حجري.",
+        researcherDetail:
+          "يجمع فناء بيت الداية بين الجدران الحجرية والنباتات المتسلقة والنافورة المثمنة في وسط الصحن، وبين سقف زجاجي شبكي حديث نسبياً يغطي الفناء ويوفر إضاءة نهارية واسعة.",
+        phoenixClue: "انتبه إلى السقف الزجاجي فوق الفناء والنافورة المثمنة في المنتصف مع النباتات المتسلقة.",
+        visualFeatures: ["سقف زجاجي بإطار معدني يغطي الفناء", "نافورة مثمنة الأضلاع في الوسط", "جدران حجرية بنباتات متسلقة وقوس حجري في الخلف"],
+        question: {
+          prompt: "ما الذي يميز فناء بيت الداية في الصورة الموثقة؟",
+          options: [
+            "سقف زجاجي يعلو الفناء ونافورة مثمنة في الوسط مع جدران حجرية ونباتات متسلقة",
+            "ممر ضيق مظلم تصطف فيه خزائن عرض الذهب فقط",
+            "برج مراقبة بحري يطل على البحر مباشرة"
+          ],
+          correctIndex: 0,
+          explain: "صحيح! يتميز فناء بيت الداية بسقفه الزجاجي والنافورة المثمنة في المنتصف وجدرانه الحجرية."
+        }
+      },
+      {
+        id: "hammam-al-samra",
+        name: "حمام السمرة",
+        defaultRef: "IMG_7153.jpeg",
+        location: "حي الزيتون — غزة",
+        period: "حمام تاريخي عريق (يُقدّر عمره بنحو 865 إلى ألف عام وجُدّد في العصر المملوكي)",
+        explorerSummary:
+          "تُظهر الصورة الفضاء الداخلي الحجري وقبة حجرية تتخللها فتحات دائرية صغيرة مضيئة تمنح المكان إضاءة دافئة مع الأقواس الحجرية.",
+        researcherDetail:
+          "يعتمد التشكيل المعماري الداخلي لحمام السمرة على الأقواس الحجرية الحاملة للقبة المثقوبة بفتحات دائرية صغيرة (قمريات) تسمح بنفاذ الضوء مع الحفاظ على الدفء والرطوبة داخل فضاء الحمام.",
+        phoenixClue: "ابحث عن القبة الحجرية المليئة بالفتحات الدائرية الصغيرة المضيئة والأقواس الحجرية الدافئة.",
+        visualFeatures: ["قبة حجرية بفتحات دائرية صغيرة مضيئة", "أقواس حجرية داخلية", "إضاءة دافئة تبرز ملمس الحجر"],
+        question: {
+          prompt: "كيف تبدو القبة الحجرية في داخل حمام السمرة في الصورة؟",
+          options: [
+            "تتخللها فتحات دائرية صغيرة مضيئة مع أقواس حجرية وإضاءة دافئة",
+            "مغطاة بألواح شمسية زرقاء حديثة",
+            "مفتوحة بالكامل على شكل ساحة رياضية"
+          ],
+          correctIndex: 0,
+          explain: "ممتاز! تتخلل القبة الحجرية في حمام السمرة فتحات دائرية صغيرة مضيئة تعطي إضاءة دافئة."
+        }
+      },
+      {
+        id: "souq-al-qaysariya",
+        name: "سوق القيسارية",
+        defaultRef: "0f55fd53-0235-4a28-9dd8-b4a3c6f7c3bd.jpeg",
+        location: "البلدة القديمة — غزة",
+        period: "سوق تاريخي مسقوف بعقود حجرية",
+        explorerSummary:
+          "يظهر ممر داخلي مسقوف بعقود وقباب حجرية مرصوف بالحجر، وتصطف على جانبيه واجهات عرض زجاجية مضاءة تعرض المشغولات الذهبية على امتداد الممر.",
+        researcherDetail:
+          "يمثل سوق القيسارية ممراً تجارياً مقنطراً يجمع بين السقف الحجري المعقود والأرضية المرصوفة بالحجر وبين محلات الصاغة وخزائن العرض الزجاجية المضاءة على الجانبين.",
+        phoenixClue: "ممر مسقوف بعقود حجرية، وعلى جانبيه واجهات عرض مضاءة مليئة بالذهب.",
+        visualFeatures: ["ممر مسقوف بعقود حجرية وأرضية مرصوفة بالحجر", "واجهات عرض زجاجية مضاءة على الجانبين", "مشغولات ذهبية معروضة داخل الخزائن"],
+        question: {
+          prompt: "ماذا يظهر على جانبي الممر الحجري المقنطر في سوق القيسارية؟",
+          options: [
+            "واجهات عرض زجاجية مضاءة تعرض المشغولات الذهبية",
+            "أحواض سباحة أولمبية",
+            "رفوف كتب مدرسية فقط دون أي عرض للذهب"
+          ],
+          correctIndex: 0,
+          explain: "رائع! تصطف على جانبي الممر الحجري في سوق القيسارية واجهات عرض مضاءة تعرض المشغولات الذهبية."
+        }
+      },
+      {
+        id: "al-kamiliya-school",
+        name: "المدرسة الكاملية",
+        defaultRef: "IMG_0793.jpeg",
+        location: "البلدة القديمة — غزة",
+        period: "مؤسسة تعليمية تاريخية",
+        explorerSummary:
+          "تُظهر الصورة فناءً حجرياً ليلياً بإضاءة دافئة تبرز الحجارة والقوس الحجري الكبير والنوافذ ذات الإطارات الحجرية، مع نباتات متسلقة وأصص صغيرة على الأرض.",
+        researcherDetail:
+          "في الإضاءة الليلية الدافئة لفناء المدرسة الكاملية تبرز تفاصيل المداميك الحجرية، والقوس الحجري الكبير المؤدي إلى فضاء داخلي مضاء، والنوافذ المستطيلة ذات الأطر الحجرية والنباتات الخضراء.",
+        phoenixClue: "الصورة الليلية ذات الإضاءة الدافئة التي تبرز القوس الحجري الكبير والنباتات المتسلقة على الحجر.",
+        visualFeatures: ["مشهد ليلي بإضاءة دافئة على الحجر", "قوس حجري كبير ونوافذ بإطارات حجرية", "نباتات متسلقة وأصص صغيرة على الأرض"],
+        question: {
+          prompt: "ما الذي يميز صورة المدرسة الكاملية في هذا الأرشيف؟",
+          options: [
+            "مشهد ليلي بإضاءة دافئة يبرز القوس الحجري الكبير والنوافذ الحجرية والنباتات المتسلقة",
+            "صورة نهارية لبحر هادئ وقوارب صيد فقط",
+            "بناء زجاجي شاهق من طوابق معدنية حديثة"
+          ],
+          correctIndex: 0,
+          explain: "أحسنت! تُظهر الصورة الفناء الحجري ليلاً بإضاءة دافئة مع القوس الكبير والنوافذ الحجرية والنباتات المتسلقة."
+        }
+      }
+    ];
+
+    const TATREEZ_MOTIFS = [
+      {
+        id: "cypress",
+        name: "شجرة السرو",
+        arabicTag: "غرزة التطريز التراثية",
+        symbolismShort: "ترمز إلى الثبات والصمود وطول العمر.",
+        symbolismDetailed:
+          "ترمز شجرة السرو في التطريز الفلسطيني إلى الخلود والثبات والصمود وطول العمر، لأن شجرة السرو تبقى خضراء وتتحمل الظروف الصعبة عبر الزمن.",
+        phoenixClue: "تخيل شجرة خضراء مستقيمة صامدة لا تذبل بسهولة؛ هذا هو معنى السرو!",
+        question: {
+          prompt: "علامَ ترمز «شجرة السرو» في التطريز التراثي؟",
+          options: [
+            "الثبات والصمود وطول العمر",
+            "سقوط الأوراق في الشتاء فقط",
+            "سرعة الزوال والنسيان"
+          ],
+          correctIndex: 0,
+          explain: "صحيح! ترمز شجرة السرو إلى الثبات والصمود وطول العمر."
+        }
+      },
+      {
+        id: "palm",
+        name: "النخلة",
+        arabicTag: "رمز الخير والعطاء",
+        symbolismShort: "ترمز إلى العطاء والبركة والخير والخصب.",
+        symbolismDetailed:
+          "ترمز النخلة في التراث والتطريز إلى العطاء والبركة والخير والوفرة، فالنخلة شجرة معطاءة ترتبط بالخير والرزق في الأرض.",
+        phoenixClue: "فكر في النخلة وما تمنحه من ثمر وظل وخير؛ إنها رمز العطاء والبركة.",
+        question: {
+          prompt: "ما المدلول الأساسي لرمز «النخلة» في التراث والتطريز؟",
+          options: [
+            "العطاء والبركة والخير",
+            "الصحراء القاحلة بلا ثمر",
+            "آلات الحديد الثقيلة"
+          ],
+          correctIndex: 0,
+          explain: "أحسنت! ترمز النخلة إلى العطاء والبركة والخير."
+        }
+      },
+      {
+        id: "star",
+        name: "النجمة (قمر بيت لحم)",
+        arabicTag: "رمز النور والأمل",
+        symbolismShort: "ترمز إلى النور والأمل والاهتداء والجمال.",
+        symbolismDetailed:
+          "تبرز النجمة وزخرفة قمر بيت لحم بهندستها المتناظرة التي تعبر عن النور والأمل والاهتداء والجمال في زخارف التطريز.",
+        phoenixClue: "النجمة تضيء في السماء وتهدي السائرين؛ فهي رمز النور والأمل والجمال.",
+        question: {
+          prompt: "بماذا يرتبط رمز «النجمة» في زخارف التطريز؟",
+          options: [
+            "النور والأمل والاهتداء والجمال",
+            "إخفاء الضوء في الظلام الدائم",
+            "العدّ الحسابي فقط"
+          ],
+          correctIndex: 0,
+          explain: "ممتاز! ترتبط النجمة بالنور والأمل والاهتداء والجمال."
+        }
+      },
+      {
+        id: "key-amulet",
+        name: "المفتاح والحجاب",
+        arabicTag: "رمزا الذاكرة والحماية",
+        symbolismShort: "يرمز المفتاح إلى الذاكرة والارتباط بالبيت، والحجاب إلى الحماية.",
+        symbolismDetailed:
+          "يحمل المفتاح دلالة عميقة على الذاكرة والتمسك بالبيت والعودة، بينما يرتبط الحجاب (الشكل المثلث التراثي) بمعنى الحماية والوقاية في الموروث الشعبي.",
+        phoenixClue: "المفتاح يفتح باب البيت والذاكرة، والحجاب رمز الحماية في التراث.",
+        question: {
+          prompt: "ما المعنى الذي يجمع بين «المفتاح» و«الحجاب» في التراث؟",
+          options: [
+            "الذاكرة والارتباط بالبيت والحماية",
+            "صناعة الزجاج الملون فقط",
+            "تحديد اتجاه الرياح البحرية"
+          ],
+          correctIndex: 0,
+          explain: "صحيح! يرمز المفتاح إلى الذاكرة والارتباط بالبيت، ويرتبط الحجاب بمعنى الحماية."
+        }
+      }
+    ];
+
+    const TRADITIONAL_CRAFTS = [
+      {
+        id: "loom",
+        name: "حرفة النول",
+        defaultRef: "",
+        location: "حرف النسيج اليدوي التقليدي",
+        period: "حرفة تقليدية متوارثة",
+        explorerSummary:
+          "في حرفة النول تُنسج الخيوط يدوياً بتقاطع خيوط «السدى» الطولية مع خيوط «اللحمة» العرضية باستخدام المكوك لصناعة منسوجات وأقمشة وقطع تراثية متينة.",
+        researcherDetail:
+          "يقوم النسيج على النول على تنظيم خيوط السدى المشدودة وإدخال خيوط اللحمة عبرها بواسطة المكوك، مما ينتج أنسجة ذات بنية هندسية منتظمة تحفظ الدفء وتُظهر مهارة النسّاج.",
+        phoenixClue: "تذكر كلمتين مهمتين في النول: «السدى» و«اللحمة»، ومعهما «المكوك» الذي ينقل الخيط.",
+        visualFeatures: ["خيوط السدى الطولية واللحمة العرضية", "المكوك لنقل الخيوط", "نسيج يدوي متين ومتناسق"],
+        question: {
+          prompt: "كيف تتكون الأقمشة والمنسوجات في حرفة «النول»؟",
+          options: [
+            "بتقاطع خيوط السدى واللحمة يدوياً باستخدام المكوك",
+            "بصهر المعادن السائلة في قوالب حديدية",
+            "بطباعة الصور على الورق فقط"
+          ],
+          correctIndex: 0,
+          explain: "ممتاز! تتقاطع خيوط السدى واللحمة على النول بمساعدة المكوك لتكوين النسيج."
+        }
+      },
+      {
+        id: "pottery",
+        name: "حرفة الفخار",
+        defaultRef: "",
+        location: "حرفة الطين والأواني الفخارية",
+        period: "حرفة عريقة منذ القدم",
+        explorerSummary:
+          "تعتمد حرفة الفخار على الطين الطبيعي وتشكيله على الدولاب أو باليد، ثم تجفيفه وحرقه في الفرن لصناعة الأواني والجرار والأباريق التي تحفظ الماء والطعام.",
+        researcherDetail:
+          "تمر صناعة الفخار بمراحل دقيقة تبدأ بتحضير الطين وتنقيته، ثم تشكيله، فالتجفيف الأولي، ثم الحرق في الفرن لاكتساب الصلابة والثبات مع الحفاظ على مسامية الطين المفيدة لحفظ الماء.",
+        phoenixClue: "تبدأ حرفة الفخار من الطين الطبيعي، وتنتهي بالحرق في الفرن ليصبح الفخار قوياً ومتيناً.",
+        visualFeatures: ["طين طبيعي قابل للتشكيل", "دولاب الفخار والتشكيل اليدوي", "التجفيف والحرق في الفرن لصناعة الأواني"],
+        question: {
+          prompt: "ما المراحل الأساسية التي تمر بها حرفة «الفخار»؟",
+          options: [
+            "تجهيز الطين ثم التشكيل والتجفيف ثم الحرق في الفرن",
+            "غزل الصوف ثم خياطة الأزرار ثم الكيّ",
+            "نحت الرخام الأبيض ثم تركيب الزجاج الملون"
+          ],
+          correctIndex: 0,
+          explain: "أحسنت! يبدأ الفخار بالطين وتشكيله، ثم تجفيفه وحرقه في الفرن ليصبح متيناً."
+        }
+      }
+    ];
+
+    const FACT_OR_MYTH_ITEMS = [
+      {
+        id: "fm-1",
+        statement: "في صورة «بيت دهدة فرح» تظهر بلكونة خشبية بارزة تُسمى «المشربية» بمصاريعها وسقفها المموج.",
+        isFact: true,
+        explain: "حقيقة! تظهر المشربية الخشبية البارزة بمصاريعها وسقفها المموج بوضوح فوق الجدار الحجري."
+      },
+      {
+        id: "fm-2",
+        statement: "في صورة «حمام السمرة» يظهر سقف زجاجي شفاف حديث يشبه فناء «بيت الداية» ولا توجد فتحات دائرية في القبة.",
+        isFact: false,
+        explain: "خرافة! تُظهر صورة حمام السمرة قبة حجرية تتخللها فتحات دائرية صغيرة مضيئة وإضاءة دافئة."
+      },
+      {
+        id: "fm-3",
+        statement: "في التطريز التراثي ترمز «شجرة السرو» إلى الثبات والصمود وطول العمر.",
+        isFact: true,
+        explain: "حقيقة! شجرة السرو رمز للثبات والصمود وطول العمر في التراث والتطريز."
+      },
+      {
+        id: "fm-4",
+        statement: "في «سوق القيسارية» يمر الزائر في ممر مقنطر تصطف على جانبيه واجهات عرض مضاءة للمشغولات الذهبية.",
+        isFact: true,
+        explain: "حقيقة! يظهر الممر المسقوف بعقود حجرية وعلى جانبيه واجهات عرض الذهب المضاءة."
+      },
+      {
+        id: "fm-5",
+        statement: "في «حرفة النول» لا توجد أي خيوط، بل تُصنع الأقمشة من الطين المشوي.",
+        isFact: false,
+        explain: "خرافة! حرفة النول خاصة بالنسيج وتعتمد على خيوط السدى واللحمة، أما الطين المشوي فهو لحرفة الفخار."
+      }
+    ];
+
+    /* =========================================================================
+       9. REALISTIC DOCUMENTARY SVG ARTWORKS (LANDMARKS, TATREEZ, CRAFTS & PHOENIX)
+       ========================================================================= */
+    function renderPhoenixSVG(mood) {
+      const animClass = mood === "cheer" ? "phoenix-cheer" : "phoenix-float";
+      const eyesMarkup =
+        mood === "cheer"
+          ? `<path d="M35 45 Q40 39 45 45" stroke="#241d16" stroke-width="3" fill="none" stroke-linecap="round"/>
+             <path d="M55 45 Q60 39 65 45" stroke="#241d16" stroke-width="3" fill="none" stroke-linecap="round"/>`
+          : `<circle cx="40" cy="45" r="4" fill="#241d16"/><circle cx="41.3" cy="43.7" r="1.3" fill="#fff"/>
+             <circle cx="60" cy="45" r="4" fill="#241d16"/><circle cx="61.3" cy="43.7" r="1.3" fill="#fff"/>`;
+
+      return `
+      <svg viewBox="0 0 100 100" class="${animClass} h-full w-full" aria-label="طائر العنقاء">
+        <defs>
+          <linearGradient id="phPlumage" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fbbf24" />
+            <stop offset="55%" stop-color="#ea580c" />
+            <stop offset="100%" stop-color="#b91c3c" />
+          </linearGradient>
+        </defs>
+        <!-- Tail feathers -->
+        <path d="M26 70 Q9 78 14 92 Q25 86 34 76 Z" fill="#b91c3c" />
+        <path d="M31 74 Q18 87 26 96 Q35 88 39 77 Z" fill="#f59e0b" />
+        <!-- Crown crest -->
+        <path d="M43 22 Q39 9 49 16 Q51 7 56 16 Q64 10 58 23 Z" fill="#b91c3c" />
+        <path d="M47 23 Q47 15 51 19 Q55 15 54 23 Z" fill="#fde68a" />
+        <!-- Wings -->
+        <path d="M25 56 Q9 47 16 66 Q21 73 30 68 Z" fill="#9a3412" />
+        <path d="M75 56 Q91 47 84 66 Q79 73 70 68 Z" fill="#9a3412" />
+        <!-- Body & head -->
+        <ellipse cx="50" cy="64" rx="22" ry="24" fill="url(#phPlumage)" />
+        <ellipse cx="50" cy="68" rx="13" ry="16" fill="#fef3c7" />
+        <!-- Teal heritage scarf -->
+        <path d="M33 58 Q50 64 67 58 L69 64 Q50 70 31 64 Z" fill="#136f7d" stroke="#0c4d57" stroke-width="1.3" />
+        <circle cx="50" cy="44" r="20" fill="url(#phPlumage)" />
+        <circle cx="40" cy="45" r="8.8" fill="#fffdf9" stroke="#9a3412" stroke-width="1.5" />
+        <circle cx="60" cy="45" r="8.8" fill="#fffdf9" stroke="#9a3412" stroke-width="1.5" />
+        ${eyesMarkup}
+        <polygon points="46,50 54,50 50,57" fill="#881337" />
+        <path d="M40 87 L37 95 M44 87 L44 95 M56 87 L56 95 M60 87 L63 95" stroke="#881337" stroke-width="2.5" stroke-linecap="round" />
+      </svg>`;
+    }
+
+    function renderDocumentarySVG(itemId) {
+      const sharedDefs = `
+      <defs>
+        <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#87c5dc" />
+          <stop offset="70%" stop-color="#d8ecf2" />
+          <stop offset="100%" stop-color="#f5e6c8" />
+        </linearGradient>
+        <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#152238" />
+          <stop offset="65%" stop-color="#27364c" />
+          <stop offset="100%" stop-color="#433828" />
+        </linearGradient>
+        <linearGradient id="gazaStone" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ebd2a6" />
+          <stop offset="55%" stop-color="#d4b278" />
+          <stop offset="100%" stop-color="#b38b4e" />
+        </linearGradient>
+        <linearGradient id="warmLamp" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde68a" />
+          <stop offset="100%" stop-color="#d97706" />
+        </linearGradient>
+        <pattern id="stoneCourses" width="24" height="12" patternUnits="userSpaceOnUse">
+          <rect width="24" height="12" fill="none" stroke="#8d6834" stroke-width="0.7" opacity="0.45" />
+          <line x1="12" y1="0" x2="12" y2="6" stroke="#8d6834" stroke-width="0.7" opacity="0.45" />
+          <line x1="6" y1="6" x2="6" y2="12" stroke="#8d6834" stroke-width="0.7" opacity="0.45" />
+        </pattern>
+      </defs>`;
+
+      const scenes = {
+        /* 1. مسجد السيد هاشم: فناء بقوس كبير في المقدمة، مئذنة مثمنة بشرفة علوية، قبة، ورواق مقنطر على اليمين */
+        "sayyid-hashim": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="url(#skyDay)" />
+          <!-- Courtyard pavement -->
+          <polygon points="0,168 400,168 400,220 0,220" fill="#e8d6b5" />
+          <!-- Main back wall & dome -->
+          <path d="M105 102 Q140 58 175 102 Z" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2" />
+          <rect x="40" y="102" width="180" height="66" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2" />
+          <rect x="40" y="102" width="180" height="66" fill="url(#stoneCourses)" />
+          <!-- Octagonal minaret with upper balcony -->
+          <rect x="195" y="54" width="34" height="114" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2" />
+          <rect x="195" y="54" width="34" height="114" fill="url(#stoneCourses)" />
+          <polygon points="186,54 238,54 232,43 192,43" fill="#6b4423" stroke="#3e2712" stroke-width="1.5" />
+          <polygon points="197,43 227,43 212,21" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <!-- Right arched colonnade -->
+          <rect x="255" y="112" width="130" height="56" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <path d="M270 168 L270 132 Q284 118 298 132 L298 168 Z" fill="#e8d6b5" stroke="#7c5928" stroke-width="1.8" />
+          <path d="M312 168 L312 132 Q326 118 340 132 L340 168 Z" fill="#e8d6b5" stroke="#7c5928" stroke-width="1.8" />
+          <path d="M352 168 L352 132 Q366 118 380 132 L380 168 Z" fill="#e8d6b5" stroke="#7c5928" stroke-width="1.8" />
+          <!-- Foreground large stone arch framing the courtyard -->
+          <path d="M0 0 L400 0 L400 220 L356 220 L356 96 Q200 -24 44 96 L44 220 L0 220 Z" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2.2" />
+          <path d="M44 96 Q200 -24 356 96" fill="none" stroke="#6b4423" stroke-width="5" />
+        </svg>`,
+
+        /* 2. كنيسة القديس برفيريوس: أيقونسطاس مذهب وأخضر داكن، صليب، وسقف أزرق برسوم دينية */
+        "saint-porphyrius": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <!-- Deep blue vaulted ceiling -->
+          <rect width="400" height="220" fill="#1e3a6e" />
+          <path d="M0 78 Q200 10 400 78 L400 0 L0 0 Z" fill="#274a8a" />
+          <!-- Religious fresco motifs on blue vault -->
+          <circle cx="115" cy="46" r="14" fill="#fde68a" opacity="0.85" />
+          <circle cx="200" cy="36" r="16" fill="#fde68a" opacity="0.9" />
+          <circle cx="285" cy="46" r="14" fill="#fde68a" opacity="0.85" />
+          <path d="M95 62 Q115 52 135 62" stroke="#fffdf9" stroke-width="2.5" fill="none" />
+          <path d="M265 62 Q285 52 305 62" stroke="#fffdf9" stroke-width="2.5" fill="none" />
+          <!-- Central gilded cross & hanging chain -->
+          <line x1="200" y1="0" x2="200" y2="88" stroke="#eab308" stroke-width="2" stroke-dasharray="4 2" />
+          <rect x="195" y="66" width="10" height="36" fill="#eab308" stroke="#78350f" stroke-width="1.2" />
+          <rect x="184" y="76" width="32" height="9" fill="#eab308" stroke="#78350f" stroke-width="1.2" />
+          <!-- Dark green & gilded iconostasis -->
+          <rect x="30" y="102" width="340" height="118" fill="#143d2b" stroke="#eab308" stroke-width="3" />
+          <rect x="30" y="102" width="340" height="14" fill="#b91c3c" stroke="#eab308" stroke-width="1.5" />
+          <!-- Framed icons row -->
+          <rect x="46" y="128" width="52" height="76" rx="3" fill="#eab308" />
+          <rect x="51" y="133" width="42" height="66" fill="#5c3a21" />
+          <rect x="110" y="128" width="52" height="76" rx="3" fill="#eab308" />
+          <rect x="115" y="133" width="42" height="66" fill="#5c3a21" />
+          <rect x="238" y="128" width="52" height="76" rx="3" fill="#eab308" />
+          <rect x="243" y="133" width="42" height="66" fill="#5c3a21" />
+          <rect x="302" y="128" width="52" height="76" rx="3" fill="#eab308" />
+          <rect x="307" y="133" width="42" height="66" fill="#5c3a21" />
+          <rect x="174" y="122" width="52" height="98" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5" />
+        </svg>`,
+
+        /* 3. المسجد العمري الكبير: ساحة واسعة، مئذنة على اليسار، رواق من 3 أقواس وقبتين صغيرتين، وحوض حجري */
+        "great-omari-mosque": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="url(#skyDay)" />
+          <!-- Wide stone courtyard -->
+          <polygon points="0,162 400,162 400,220 0,220" fill="#e5dfd5" />
+          <line x1="0" y1="184" x2="400" y2="184" stroke="#b8b0a4" stroke-width="1.2" />
+          <!-- Minaret on the LEFT -->
+          <rect x="58" y="34" width="38" height="128" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2" />
+          <rect x="58" y="34" width="38" height="128" fill="url(#stoneCourses)" />
+          <rect x="53" y="56" width="48" height="7" fill="#6b4423" />
+          <polygon points="58,34 77,10 96,34" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <!-- Main stone wall -->
+          <rect x="96" y="76" width="284" height="86" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2" />
+          <rect x="96" y="76" width="284" height="86" fill="url(#stoneCourses)" />
+          <!-- Three-arched portico with two small domes in front -->
+          <rect x="115" y="114" width="186" height="48" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <path d="M138 114 Q162 92 186 114 Z" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <path d="M230 114 Q254 92 278 114 Z" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <path d="M126 162 L126 130 Q145 116 164 130 L164 162 Z" fill="#4a3520" />
+          <path d="M188 162 L188 128 Q208 114 228 128 L228 162 Z" fill="#4a3520" />
+          <path d="M252 162 L252 130 Q271 116 290 130 L290 162 Z" fill="#4a3520" />
+          <!-- Stone basin in courtyard -->
+          <rect x="192" y="154" width="34" height="14" rx="2" fill="#d6cfc2" stroke="#6b5e4c" stroke-width="1.8" />
+        </svg>`,
+
+        /* 4. مبنى بلدية غزة التاريخي: حجر رملي دافئ، فتحات مقوسة بمصاريع خشبية، درج خارجي، مدفع على قاعدة وعلم فلسطين */
+        "gaza-municipality": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="url(#skyDay)" />
+          <!-- Soft clouds -->
+          <ellipse cx="95" cy="42" rx="44" ry="16" fill="#ffffff" opacity="0.85" />
+          <ellipse cx="265" cy="34" rx="52" ry="18" fill="#ffffff" opacity="0.85" />
+          <!-- Flagpole & Palestinian flag above -->
+          <line x1="226" y1="16" x2="226" y2="178" stroke="#57534e" stroke-width="2.4" />
+          <polygon points="226,18 264,25 226,33" fill="#15803d" />
+          <polygon points="226,25 264,25 264,29 226,29" fill="#ffffff" />
+          <polygon points="226,29 264,29 264,33 226,33" fill="#1c1917" />
+          <polygon points="226,18 244,25.5 226,33" fill="#b91c1c" />
+          <!-- Warm cream-sand masonry facade -->
+          <rect x="30" y="64" width="340" height="114" fill="#ecd6b5" stroke="#8c6d46" stroke-width="2" />
+          <rect x="30" y="64" width="340" height="114" fill="url(#stoneCourses)" />
+          <!-- Arched openings with wooden shutters -->
+          <path d="M62 126 L62 96 Q76 84 90 96 L90 126 Z" fill="#7c4a21" stroke="#5c3616" stroke-width="2" />
+          <path d="M114 126 L114 96 Q128 84 142 96 L142 126 Z" fill="#7c4a21" stroke="#5c3616" stroke-width="2" />
+          <path d="M164 126 L164 96 Q178 84 192 96 L192 126 Z" fill="#7c4a21" stroke="#5c3616" stroke-width="2" />
+          <path d="M276 126 L276 96 Q290 84 304 96 L304 126 Z" fill="#7c4a21" stroke="#5c3616" stroke-width="2" />
+          <!-- Exterior staircase with metal railing -->
+          <polygon points="42,188 128,128 196,128 196,188" fill="#d6c3a5" stroke="#64748b" stroke-width="1.8" />
+          <line x1="42" y1="188" x2="128" y2="128" stroke="#475569" stroke-width="2.5" />
+          <line x1="128" y1="128" x2="196" y2="128" stroke="#475569" stroke-width="2.5" />
+          <!-- Cannon on stone pedestal on the right -->
+          <rect x="306" y="132" width="36" height="56" fill="#d6c7ae" stroke="#78664e" stroke-width="1.8" />
+          <rect x="298" y="124" width="52" height="10" fill="#e7dcc8" stroke="#78664e" stroke-width="1.8" />
+          <rect x="306" y="108" width="36" height="10" rx="3" fill="#292524" />
+          <circle cx="314" cy="120" r="5" fill="#44403c" />
+          <circle cx="334" cy="120" r="5" fill="#44403c" />
+          <!-- Ground strip -->
+          <rect x="0" y="188" width="400" height="32" fill="#c7b9a5" />
+        </svg>`,
+
+        /* 5. بيت دهدة فرح: مشربية خشبية بارزة بمصاريع وسقف مموج فوق جدار حجري وقوس سفلي ونباتات */
+        "bayt-dehdeh-farah": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="#dfe4e6" />
+          <!-- Left neighboring wall -->
+          <rect x="0" y="112" width="115" height="108" fill="#cfc6b8" stroke="#8c8275" stroke-width="1.5" />
+          <!-- Main stone building -->
+          <polygon points="115,48 255,14 395,48 395,220 115,220" fill="#c8b9a2" stroke="#786852" stroke-width="2" />
+          <rect x="115" y="64" width="280" height="156" fill="url(#stoneCourses)" />
+          <!-- Lower stone arch -->
+          <path d="M132 220 L132 178 Q170 144 208 178 L208 220 Z" fill="#9c8d78" stroke="#6e604c" stroke-width="2" />
+          <!-- Projecting wooden Mashrabiya balcony with shutters & corrugated roof -->
+          <polygon points="112,68 196,52 198,60 114,76" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+          <polygon points="116,74 194,60 194,132 116,144" fill="#8b6b4a" stroke="#4a3520" stroke-width="2" />
+          <line x1="142" y1="70" x2="142" y2="140" stroke="#4a3520" stroke-width="2" />
+          <line x1="168" y1="65" x2="168" y2="136" stroke="#4a3520" stroke-width="2" />
+          <polygon points="116,144 194,132 198,142 122,156" fill="#64748b" stroke="#334155" stroke-width="1.5" />
+          <!-- Wild plants growing on masonry -->
+          <path d="M235 88 Q242 74 250 86 M290 120 Q298 104 306 118 M258 174 Q264 156 272 170" stroke="#4a7c2c" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </svg>`,
+
+        /* 6. بيت الداية: فناء بسقف زجاجي بإطار معدني، جدران حجرية بنباتات متسلقة، نافورة مثمنة، وقوس في الخلف */
+        "bayt-al-daya": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <!-- Glass skylight roof with metal grid -->
+          <polygon points="0,0 400,0 320,98 85,98" fill="#bae6fd" opacity="0.65" />
+          <line x1="80" y1="0" x2="115" y2="98" stroke="#475569" stroke-width="2.5" />
+          <line x1="160" y1="0" x2="175" y2="98" stroke="#475569" stroke-width="2.5" />
+          <line x1="240" y1="0" x2="235" y2="98" stroke="#475569" stroke-width="2.5" />
+          <line x1="320" y1="0" x2="295" y2="98" stroke="#475569" stroke-width="2.5" />
+          <line x1="25" y1="36" x2="375" y2="36" stroke="#475569" stroke-width="2" />
+          <line x1="55" y1="68" x2="345" y2="68" stroke="#475569" stroke-width="2" />
+          <!-- Stone walls & background arch -->
+          <rect x="85" y="98" width="235" height="82" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="1.8" />
+          <rect x="85" y="98" width="235" height="82" fill="url(#stoneCourses)" />
+          <path d="M198 180 L198 134 Q224 112 250 134 L250 180 Z" fill="#8d6e47" stroke="#5c4324" stroke-width="2" />
+          <!-- Courtyard floor -->
+          <polygon points="0,180 400,180 400,220 0,220" fill="#d8cbb8" />
+          <!-- Octagonal stone fountain in center -->
+          <polygon points="154,176 186,176 196,188 186,200 154,200 144,188" fill="#e7dcc8" stroke="#78664e" stroke-width="2" />
+          <rect x="167" y="172" width="6" height="14" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+          <!-- Climbing green vines -->
+          <path d="M95 178 Q102 135 92 100 M308 178 Q300 140 312 102" stroke="#3f6f24" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </svg>`,
+
+        /* 7. حمام السمرة: قبة حجرية بفتحات دائرية صغيرة مضيئة وأقواس حجرية وإضاءة دافئة */
+        "hammam-al-samra": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="#2b1e12" />
+          <!-- Stone archways -->
+          <path d="M35 220 L35 120 Q115 40 200 40 Q285 40 365 120 L365 220" fill="none" stroke="#a67c46" stroke-width="24" />
+          <!-- Stone dome with glowing round light openings -->
+          <path d="M112 110 Q200 12 288 110 Z" fill="#8c6232" stroke="#d99b38" stroke-width="2" />
+          <circle cx="200" cy="48" r="4" fill="#fef08a" />
+          <circle cx="176" cy="58" r="3.5" fill="#fef08a" />
+          <circle cx="224" cy="58" r="3.5" fill="#fef08a" />
+          <circle cx="154" cy="72" r="3.5" fill="#fef08a" />
+          <circle cx="178" cy="74" r="3.5" fill="#fef08a" />
+          <circle cx="200" cy="72" r="3.5" fill="#fef08a" />
+          <circle cx="222" cy="74" r="3.5" fill="#fef08a" />
+          <circle cx="246" cy="72" r="3.5" fill="#fef08a" />
+          <circle cx="136" cy="90" r="3.2" fill="#fde68a" />
+          <circle cx="164" cy="90" r="3.2" fill="#fde68a" />
+          <circle cx="200" cy="90" r="3.2" fill="#fde68a" />
+          <circle cx="236" cy="90" r="3.2" fill="#fde68a" />
+          <circle cx="264" cy="90" r="3.2" fill="#fde68a" />
+          <!-- Inner vaulted chamber -->
+          <path d="M145 220 L145 145 Q200 105 255 145 L255 220 Z" fill="#5c3d1e" stroke="#b48346" stroke-width="2" />
+        </svg>`,
+
+        /* 8. سوق القيسارية: ممر مسقوف بعقود حجرية وواجهات عرض مضاءة للذهب على الجانبين */
+        "souq-al-qaysariya": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="#4a3b2c" />
+          <!-- Stone paved aisle -->
+          <polygon points="135,115 265,115 320,220 80,220" fill="#b8a58a" stroke="#6e5d49" stroke-width="1.5" />
+          <!-- Vaulted stone ceiling arches -->
+          <path d="M0 0 L400 0 L400 120 L265 115 Q200 58 135 115 L0 120 Z" fill="#8f785c" stroke="#5c4a35" stroke-width="2" />
+          <path d="M65 118 Q200 24 335 118" fill="none" stroke="#6e5a42" stroke-width="7" />
+          <!-- Illuminated golden jewelry display cases on both sides -->
+          <rect x="18" y="114" width="76" height="96" rx="4" fill="#fef3c7" stroke="#d98a14" stroke-width="2.5" />
+          <line x1="34" y1="124" x2="34" y2="196" stroke="#eab308" stroke-width="3" />
+          <circle cx="52" cy="144" r="9" fill="none" stroke="#eab308" stroke-width="2.5" />
+          <circle cx="72" cy="166" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+
+          <rect x="306" y="114" width="76" height="96" rx="4" fill="#fef3c7" stroke="#d98a14" stroke-width="2.5" />
+          <line x1="366" y1="124" x2="366" y2="196" stroke="#eab308" stroke-width="3" />
+          <circle cx="348" cy="144" r="9" fill="none" stroke="#eab308" stroke-width="2.5" />
+          <circle cx="328" cy="166" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+        </svg>`,
+
+        /* 9. المدرسة الكاملية: فناء ليلي بإضاءة دافئة، قوس حجري كبير، نوافذ بإطارات حجرية، نباتات وأصص */
+        "al-kamiliya-school": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="url(#skyNight)" />
+          <!-- Night stone courtyard walls with warm lighting -->
+          <rect x="20" y="32" width="360" height="156" fill="#8f6836" stroke="#593d1b" stroke-width="2" />
+          <rect x="20" y="32" width="360" height="156" fill="url(#stoneCourses)" />
+          <rect x="20" y="32" width="360" height="156" fill="url(#warmLamp)" opacity="0.24" />
+          <!-- Large stone arch leading to lit alcove -->
+          <path d="M78 188 L78 112 Q128 66 178 112 L178 188 Z" fill="#fef3c7" opacity="0.88" stroke="#593d1b" stroke-width="3" />
+          <!-- Stone-framed rectangular windows -->
+          <rect x="224" y="62" width="36" height="44" fill="#3b2814" stroke="#e5c697" stroke-width="2.5" />
+          <rect x="284" y="62" width="36" height="44" fill="#3b2814" stroke="#e5c697" stroke-width="2.5" />
+          <!-- Climbing green plants & ground pots -->
+          <path d="M210 175 Q225 130 205 90 M345 180 Q332 135 352 95" stroke="#4a7c2c" stroke-width="4" fill="none" stroke-linecap="round" />
+          <rect x="0" y="188" width="400" height="32" fill="#5c4732" />
+          <rect x="52" y="178" width="14" height="12" rx="2" fill="#b45309" />
+          <rect x="242" y="178" width="14" height="12" rx="2" fill="#b45309" />
+          <rect x="310" y="178" width="14" height="12" rx="2" fill="#b45309" />
+        </svg>`,
+
+        /* رموز التطريز الأربعة */
+        "cypress": `<svg viewBox="0 0 240 160" class="h-full w-full block">
+          <rect width="240" height="160" fill="#fff8eb" />
+          <rect x="14" y="14" width="212" height="132" rx="14" fill="none" stroke="#b91c3c" stroke-width="2" stroke-dasharray="6 4" />
+          <!-- Cypress tree in crimson & olive tatreez cross-stitch style -->
+          <polygon points="120,24 102,56 138,56" fill="#b91c3c" />
+          <polygon points="120,44 95,82 145,82" fill="#b91c3c" />
+          <polygon points="120,68 90,110 150,110" fill="#b91c3c" />
+          <rect x="114" y="110" width="12" height="24" fill="#33571d" />
+          <line x1="72" y1="134" x2="168" y2="134" stroke="#b91c3c" stroke-width="2.5" />
+        </svg>`,
+
+        "palm": `<svg viewBox="0 0 240 160" class="h-full w-full block">
+          <rect width="240" height="160" fill="#fff8eb" />
+          <rect x="14" y="14" width="212" height="132" rx="14" fill="none" stroke="#d98a14" stroke-width="2" stroke-dasharray="6 4" />
+          <!-- Trunk & palm fronds -->
+          <path d="M120 134 Q116 96 120 62" stroke="#854d0e" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M120 62 Q86 44 64 68" stroke="#4a7c2c" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M120 62 Q96 28 74 34" stroke="#4a7c2c" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M120 62 Q154 44 176 68" stroke="#4a7c2c" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M120 62 Q144 28 166 34" stroke="#4a7c2c" stroke-width="5" fill="none" stroke-linecap="round" />
+          <circle cx="113" cy="68" r="5" fill="#d97706" />
+          <circle cx="127" cy="68" r="5" fill="#d97706" />
+        </svg>`,
+
+        "star": `<svg viewBox="0 0 240 160" class="h-full w-full block">
+          <rect width="240" height="160" fill="#fff8eb" />
+          <rect x="14" y="14" width="212" height="132" rx="14" fill="none" stroke="#136f7d" stroke-width="2" stroke-dasharray="6 4" />
+          <!-- Eight-pointed star / Bethlehem star motif -->
+          <polygon points="120,24 132,64 174,64 140,88 152,130 120,105 88,130 100,88 66,64 108,64" fill="#d98a14" stroke="#9c5f06" stroke-width="2" />
+          <circle cx="120" cy="80" r="11" fill="#b91c3c" stroke="#fef3c7" stroke-width="2" />
+        </svg>`,
+
+        "key-amulet": `<svg viewBox="0 0 240 160" class="h-full w-full block">
+          <rect width="240" height="160" fill="#fff8eb" />
+          <rect x="14" y="14" width="212" height="132" rx="14" fill="none" stroke="#7c2d12" stroke-width="2" stroke-dasharray="6 4" />
+          <!-- Key on left -->
+          <circle cx="78" cy="80" r="20" fill="none" stroke="#b45309" stroke-width="6" />
+          <line x1="98" y1="80" x2="152" y2="80" stroke="#b45309" stroke-width="6" stroke-linecap="round" />
+          <line x1="134" y1="80" x2="134" y2="98" stroke="#b45309" stroke-width="5" />
+          <line x1="148" y1="80" x2="148" y2="96" stroke="#b45309" stroke-width="5" />
+          <!-- Amulet triangle on right -->
+          <polygon points="186,46 164,108 208,108" fill="#136f7d" stroke="#0c4d57" stroke-width="2.5" />
+          <circle cx="186" cy="86" r="6" fill="#fde68a" />
+        </svg>`,
+
+        /* الحرف التقليدية: النول والفخار */
+        "loom": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="#f7eedc" />
+          <!-- Wooden loom frame -->
+          <rect x="70" y="28" width="14" height="166" rx="3" fill="#7c4a21" />
+          <rect x="316" y="28" width="14" height="166" rx="3" fill="#7c4a21" />
+          <rect x="62" y="34" width="276" height="14" rx="3" fill="#9a5b28" />
+          <rect x="62" y="172" width="276" height="16" rx="3" fill="#9a5b28" />
+          <!-- Warp threads (السدى) -->
+          <g stroke="#d98a14" stroke-width="2">
+            <line x1="100" y1="48" x2="100" y2="172" />
+            <line x1="124" y1="48" x2="124" y2="172" />
+            <line x1="148" y1="48" x2="148" y2="172" />
+            <line x1="172" y1="48" x2="172" y2="172" />
+            <line x1="196" y1="48" x2="196" y2="172" />
+            <line x1="220" y1="48" x2="220" y2="172" />
+            <line x1="244" y1="48" x2="244" y2="172" />
+            <line x1="268" y1="48" x2="268" y2="172" />
+            <line x1="292" y1="48" x2="292" y2="172" />
+          </g>
+          <!-- Woven weft bands (اللحمة) -->
+          <rect x="94" y="114" width="204" height="58" fill="#136f7d" opacity="0.85" />
+          <rect x="94" y="128" width="204" height="10" fill="#b91c3c" />
+          <rect x="94" y="148" width="204" height="10" fill="#eab308" />
+          <!-- Wooden shuttle (المكوك) -->
+          <polygon points="135,104 265,104 282,110 265,116 135,116 118,110" fill="#b45309" stroke="#5c2d0c" stroke-width="1.5" />
+        </svg>`,
+
+        "pottery": `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="#f5ead6" />
+          <rect x="0" y="176" width="400" height="44" fill="#dec8a4" />
+          <!-- Clay jars & vessels -->
+          <ellipse cx="135" cy="134" rx="44" ry="46" fill="#b45309" stroke="#6b2f06" stroke-width="2.5" />
+          <rect x="115" y="72" width="40" height="18" rx="4" fill="#c25e12" stroke="#6b2f06" stroke-width="2" />
+          <ellipse cx="245" cy="144" rx="34" ry="34" fill="#9a3412" stroke="#5c1d08" stroke-width="2.5" />
+          <rect x="230" y="96" width="30" height="15" rx="3" fill="#b45309" stroke="#5c1d08" stroke-width="2" />
+          <!-- Potter's wheel base -->
+          <ellipse cx="190" cy="184" rx="68" ry="12" fill="#78563a" stroke="#452e1b" stroke-width="2" />
+        </svg>`
+      };
+
+      return (
+        scenes[itemId] ||
+        `<svg viewBox="0 0 400 220" class="h-full w-full block">${sharedDefs}
+          <rect width="400" height="220" fill="url(#skyDay)" />
+          <rect x="40" y="80" width="320" height="100" fill="url(#gazaStone)" stroke="#7c5928" stroke-width="2" />
+        </svg>`
+      );
+    }
+
+    /* =========================================================================
+       10. APPLICATION STATE & MEDIA ARCHIVE MAPPING
+       ========================================================================= */
+    const STORAGE_KEY = "gaza7kawy_interactive_state_v1";
+
+    const DEFAULT_ARCHIVE_LINKS = {
+      "sayyid-hashim": "IMG_3309.heic",
+      "saint-porphyrius": "IMG_2197.heic",
+      "great-omari-mosque": "IMG_2570.heic",
+      "gaza-municipality": "IMG_3066.heic",
+      "bayt-dehdeh-farah": "IMG_0485.jpeg",
+      "bayt-al-daya": "IMG_0904.jpeg",
+      "hammam-al-samra": "IMG_7153.jpeg",
+      "souq-al-qaysariya": "0f55fd53-0235-4a28-9dd8-b4a3c6f7c3bd.jpeg",
+      "al-kamiliya-school": "IMG_0793.jpeg"
+    };
+
+    const state = {
+      activeTab: "landmarks",
+      ageMode: "explorer", // "explorer" (8-11) | "researcher" (12-16)
+      points: 0,
+      completedIds: [],
+      badges: [],
+      archiveRefs: Object.assign({}, DEFAULT_ARCHIVE_LINKS),
+      customDataUrls: {},
+      phoenixMood: "idle",
+      miniGameIndex: 0,
+      factMythIndex: 0
+    };
+
+    const PHOENIX_QUOTES = [
+      "كل حجر في غزة يروي حكاية! جرّب الانتقال بين وضع «مستكشف» و«باحث أثري» لترى تفاصيل إضافية.",
+      "هل تذكر اسم البلكونة الخشبية في «بيت دهدة فرح»؟ إنها «المشربية»!",
+      "في التطريز التراثي ترمز شجرة السرو للثبات وطول العمر، والنخلة للعطاء والبركة.",
+      "على النول تتقاطع خيوط السدى واللحمة، وفي الفخار يشكل الحرفي الطين ثم يحرقه في الفرن."
+    ];
+    let phoenixQuoteCursor = 0;
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.points === "number") state.points = parsed.points;
+        if (parsed.ageMode === "explorer" || parsed.ageMode === "researcher") state.ageMode = parsed.ageMode;
+        if (Array.isArray(parsed.completedIds)) state.completedIds = parsed.completedIds;
+        if (Array.isArray(parsed.badges)) state.badges = parsed.badges;
+        if (parsed.archiveRefs && typeof parsed.archiveRefs === "object") {
+          state.archiveRefs = Object.assign({}, DEFAULT_ARCHIVE_LINKS, parsed.archiveRefs);
+        }
+        if (parsed.customDataUrls && typeof parsed.customDataUrls === "object") {
+          state.customDataUrls = parsed.customDataUrls;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            points: state.points,
+            ageMode: state.ageMode,
+            completedIds: state.completedIds,
+            badges: state.badges,
+            archiveRefs: state.archiveRefs,
+            customDataUrls: state.customDataUrls
+          })
+        );
+      } catch (e) {
+        // Ignore quota errors
+      }
+      refreshHUD();
+    }
+
+    function refreshHUD() {
+      const totalItems = VERIFIED_LANDMARKS.length + TATREEZ_MOTIFS.length + TRADITIONAL_CRAFTS.length;
+      document.getElementById("hud-points").textContent = String(state.points);
+      document.getElementById("hud-progress").textContent = `${state.completedIds.length}/${totalItems}`;
+      document.getElementById("hud-badges").textContent = String(state.badges.length);
+      document.getElementById("active-age-badge").textContent =
+        state.ageMode === "explorer" ? "مستوى المستكشف (8–11 سنة)" : "مستوى الباحث الأثري (12–16 سنة)";
+
+      const expBtn = document.getElementById("mode-explorer-btn");
+      const resBtn = document.getElementById("mode-researcher-btn");
+      if (expBtn && resBtn) {
+        expBtn.className = `h-btn rounded-lg px-3 py-1.5 text-xs ${state.ageMode === "explorer" ? "btn-teal" : "btn-sand"}`;
+        resBtn.className = `h-btn rounded-lg px-3 py-1.5 text-xs ${state.ageMode === "researcher" ? "btn-teal" : "btn-sand"}`;
+      }
+    }
+
+    function setPhoenixSpeech(text, mood) {
+      state.phoenixMood = mood || "idle";
+      const speechEl = document.getElementById("phoenix-speech");
+      const svgSlot = document.getElementById("phoenix-svg-slot");
+      if (speechEl) speechEl.textContent = text;
+      if (svgSlot) svgSlot.innerHTML = renderPhoenixSVG(state.phoenixMood);
+    }
+
+    function showToast(icon, message) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-icon").textContent = icon || "✨";
+      document.getElementById("toast-text").textContent = message;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function () {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2800);
+    }
+
+    function awardCompletion(itemId, badgeTitle) {
+      const firstTime = state.completedIds.indexOf(itemId) === -1;
+      if (firstTime) {
+        state.completedIds.push(itemId);
+        state.points += 15;
+      } else {
+        state.points += 5;
+      }
+      if (badgeTitle && state.badges.indexOf(badgeTitle) === -1) {
+        state.badges.push(badgeTitle);
+        showToast("🏅", `حصلت على وسام: ${badgeTitle}!`);
+      }
+      persistState();
+    }
+
+    function getAllDiscoverables() {
+      return [
+        ...VERIFIED_LANDMARKS.map(function (x) { return Object.assign({}, x, { kind: "landmark", categoryLabel: "معلم موثق" }); }),
+        ...TATREEZ_MOTIFS.map(function (x) { return Object.assign({}, x, { kind: "tatreez", categoryLabel: "رمز تطريز" }); }),
+        ...TRADITIONAL_CRAFTS.map(function (x) { return Object.assign({}, x, { kind: "craft", categoryLabel: "حرفة تقليدية" }); })
+      ];
+    }
+
+    /* =========================================================================
+       11. MEDIA PREVIEW HELPER (REAL UPLOAD/URL + REALISTIC DOCUMENTARY SVG)
+       ========================================================================= */
+    function renderVisualFrame(item, extraClass) {
+      const customSrc = state.customDataUrls[item.id];
+      const refVal = (state.archiveRefs[item.id] || "").trim();
+      const looksLikeUrlOrPath = /^(https?:\/\/|\/|\.\/|\.\.\/|assets\/|images\/|img\/|data:image)/i.test(refVal);
+      const imageSrc = customSrc || (looksLikeUrlOrPath ? refVal : "");
+
+      return `
+      <div class="relative overflow-hidden rounded-2xl border-2 border-[#d4bc92] bg-[#f4ead7] ${extraClass || "h-44"}">
+        ${renderDocumentarySVG(item.id)}
+        ${
+          imageSrc
+            ? `<img src="${escapeAttr(imageSrc)}" alt="${escapeAttr(item.name)}" class="archive-photo-overlay absolute inset-0 h-full w-full object-cover" data-item-id="${escapeAttr(item.id)}" />`
+            : ""
+        }
+        ${
+          refVal
+            ? `<span class="pointer-events-none absolute bottom-2 left-2 rounded-lg bg-[#241d16]/80 px-2 py-0.5 text-[10px] font-bold text-[#fffdf9]" dir="ltr">${escapeHtml(refVal)}</span>`
+            : ""
+        }
+      </div>`;
+    }
+
+    function attachImageErrorFallbacks(container) {
+      if (!container) return;
+      container.querySelectorAll("img.archive-photo-overlay").forEach(function (img) {
+        img.addEventListener("error", function () {
+          // HEIC or local unmapped filename gracefully falls back to the realistic documentary SVG underneath
+          img.style.display = "none";
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    /* =========================================================================
+       12. TAB RENDERERS (LANDMARKS, TATREEZ, CRAFTS & MINI-GAMES)
+       ========================================================================= */
+    function renderActiveTab() {
+      const container = document.getElementById("view-container");
+      document.querySelectorAll(".nav-tab").forEach(function (btn) {
+        const isCurrent = btn.getAttribute("data-tab") === state.activeTab;
+        btn.className = `nav-tab h-btn whitespace-nowrap px-4 py-2 text-xs sm:text-sm ${isCurrent ? "btn-teal" : "btn-surface"}`;
+      });
+
+      if (state.activeTab === "landmarks") {
+        renderLandmarksGrid(container);
+      } else if (state.activeTab === "tatreez") {
+        renderTatreezGrid(container);
+      } else if (state.activeTab === "crafts") {
+        renderCraftsGrid(container);
+      } else if (state.activeTab === "games") {
+        renderMiniGamesHub(container);
+      }
+      attachImageErrorFallbacks(container);
+    }
+
+    function renderLandmarksGrid(container) {
+      container.innerHTML = `
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-[#241d16]">معالم قطاع غزة الموثقة في حكاوي غزة</h2>
+            <p class="text-xs font-bold text-[#5c5043]">اضغط على أي معلم لقراءة وصفه الموثق وحل تحدي الملاحظة الخاص به.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          ${VERIFIED_LANDMARKS.map(function (lm) {
+            const done = state.completedIds.indexOf(lm.id) !== -1;
+            const summary = state.ageMode === "explorer" ? lm.explorerSummary : lm.researcherDetail;
+            return `
+            <article class="h-card flex flex-col justify-between p-3.5 transition hover:-translate-y-0.5 hover:border-[#136f7d]">
+              <div>
+                <div class="relative">
+                  ${renderVisualFrame(lm, "h-44")}
+                  <span class="absolute top-2 right-2 rounded-full border border-[#d4bc92] bg-[#fffdf9]/95 px-2.5 py-0.5 text-[11px] font-black text-[#241d16]">
+                    ${done ? "✓ مكتشف" : lm.location}
+                  </span>
+                </div>
+                <h3 class="mt-3 text-base font-black text-[#241d16]">${escapeHtml(lm.name)}</h3>
+                <p class="mt-1 line-clamp-3 text-xs font-bold leading-relaxed text-[#5c5043]">${escapeHtml(summary)}</p>
+              </div>
+              <div class="mt-3.5 flex items-center justify-between gap-2 border-t border-[#ebd9bd] pt-2.5">
+                <span class="text-[11px] font-extrabold text-[#136f7d]">${done ? "تم إنجازه" : "+15 نقطة"}</span>
+                <button type="button" data-open-item="${lm.id}" class="h-btn ${done ? "btn-olive" : "btn-teal"} px-3.5 py-1.5 text-xs">
+                  <span>${done ? "مراجعة وتحدٍّ" : "استكشف المعلم"}</span>
+                  <span>←</span>
+                </button>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-open-item]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          SoundFX.click();
+          openItemModal(btn.getAttribute("data-open-item"));
+        });
+      });
+    }
+
+    function renderTatreezGrid(container) {
+      container.innerHTML = `
+        <div class="mb-3">
+          <h2 class="text-base sm:text-lg font-black text-[#241d16]">رموز التطريز ومدلولاتها في التراث</h2>
+          <p class="text-xs font-bold text-[#5c5043]">تعرّف على معنى كل رمز في التطريز ثم اختبر فهمك في «فك شفرة التطريز».</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          ${TATREEZ_MOTIFS.map(function (motif) {
+            const done = state.completedIds.indexOf(motif.id) !== -1;
+            const desc = state.ageMode === "explorer" ? motif.symbolismShort : motif.symbolismDetailed;
+            return `
+            <article class="h-card flex flex-col justify-between p-4 transition hover:-translate-y-0.5 hover:border-[#b91c3c]">
+              <div class="flex flex-col sm:flex-row gap-3.5">
+                <div class="w-full sm:w-44 shrink-0">
+                  ${renderVisualFrame(motif, "h-36")}
+                </div>
+                <div class="flex-1">
+                  <div class="mb-1 flex items-center justify-between gap-2">
+                    <span class="rounded-full bg-[#ffe4e9] px-2.5 py-0.5 text-[11px] font-black text-[#b91c3c]">${motif.arabicTag}</span>
+                    ${done ? `<span class="rounded-full bg-[#e6f4dd] px-2 py-0.5 text-[11px] font-black text-[#33571d]">✓ مكتشف</span>` : ""}
+                  </div>
+                  <h3 class="text-base font-black text-[#241d16]">${escapeHtml(motif.name)}</h3>
+                  <p class="mt-1 text-xs sm:text-sm font-bold leading-relaxed text-[#5c5043]">${escapeHtml(desc)}</p>
+                </div>
+              </div>
+              <div class="mt-3 flex justify-end border-t border-[#ebd9bd] pt-2.5">
+                <button type="button" data-open-item="${motif.id}" class="h-btn btn-crimson px-4 py-1.5 text-xs">
+                  <span>فك شفرة الرمز</span>
+                  <span>←</span>
+                </button>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-open-item]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          SoundFX.click();
+          openItemModal(btn.getAttribute("data-open-item"));
+        });
+      });
+    }
+
+    function renderCraftsGrid(container) {
+      container.innerHTML = `
+        <div class="mb-3">
+          <h2 class="text-base sm:text-lg font-black text-[#241d16]">الحرف التقليدية: النول والفخار</h2>
+          <p class="text-xs font-bold text-[#5c5043]">اكتشف كيف تُنسج الخيوط على النول وكيف يُشكّل الطين ويُحرق في حرفة الفخار.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          ${TRADITIONAL_CRAFTS.map(function (craft) {
+            const done = state.completedIds.indexOf(craft.id) !== -1;
+            const bodyText = state.ageMode === "explorer" ? craft.explorerSummary : craft.researcherDetail;
+            return `
+            <article class="h-card flex flex-col justify-between p-4 transition hover:-translate-y-0.5 hover:border-[#d98a14]">
+              <div>
+                ${renderVisualFrame(craft, "h-44")}
+                <div class="mt-3 flex items-center justify-between gap-2">
+                  <h3 class="text-lg font-black text-[#241d16]">${escapeHtml(craft.name)}</h3>
+                  ${done ? `<span class="rounded-full bg-[#e6f4dd] px-2.5 py-0.5 text-xs font-black text-[#33571d]">✓ مكتمل</span>` : ""}
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm font-bold leading-relaxed text-[#5c5043]">${escapeHtml(bodyText)}</p>
+              </div>
+              <div class="mt-4 flex justify-end border-t border-[#ebd9bd] pt-3">
+                <button type="button" data-open-item="${craft.id}" class="h-btn btn-gold px-4 py-2 text-xs sm:text-sm">
+                  <span>ابدأ تحدي الحرفة</span>
+                  <span>←</span>
+                </button>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-open-item]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          SoundFX.click();
+          openItemModal(btn.getAttribute("data-open-item"));
+        });
+      });
+    }
+
+    function renderMiniGamesHub(container) {
+      const allItems = getAllDiscoverables();
+      const currentItem = allItems[state.miniGameIndex % allItems.length];
+      const fmItem = FACT_OR_MYTH_ITEMS[state.factMythIndex % FACT_OR_MYTH_ITEMS.length];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <!-- Mini-Game 1: Visual & Symbolism Decoder -->
+          <section class="h-card p-4 sm:p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="rounded-full bg-[#e0f2f4] px-3 py-1 text-xs font-black text-[#0c4d57]">
+                🎮 تحدي الملاحظة والرموز (${(state.miniGameIndex % allItems.length) + 1}/${allItems.length})
+              </span>
+              <button type="button" id="mg-hint-btn" class="h-btn btn-gold px-2.5 py-1 text-xs">
+                💡 اسأل العنقاء
+              </button>
+            </div>
+            <h3 class="mb-2 text-base font-black text-[#241d16]">${escapeHtml(currentItem.name)}</h3>
+            ${renderVisualFrame(currentItem, "h-44")}
+            <p class="mt-3 text-xs sm:text-sm font-extrabold text-[#241d16]">${escapeHtml(currentItem.question.prompt)}</p>
+            <div id="mg-options-box" class="mt-2.5 space-y-2">
+              ${currentItem.question.options.map(function (opt, idx) {
+                return `<button type="button" data-mg-opt="${idx}" class="h-btn btn-surface w-full justify-start px-3.5 py-2.5 text-right text-xs sm:text-sm">
+                  <span>${escapeHtml(opt)}</span>
+                </button>`;
+              }).join("")}
+            </div>
+            <div id="mg-feedback" class="mt-3 hidden rounded-xl border-2 p-3 text-xs sm:text-sm font-extrabold"></div>
+            <div class="mt-3 flex justify-end">
+              <button type="button" id="mg-next-btn" class="h-btn btn-teal px-4 py-1.5 text-xs">
+                <span>التحدي التالي</span>
+                <span>←</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Mini-Game 2: Fact vs. Myth -->
+          <section class="h-card flex flex-col justify-between p-4 sm:p-5">
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-black text-[#9c5f06]">
+                  ⚖️ حقيقة أم خرافة (${(state.factMythIndex % FACT_OR_MYTH_ITEMS.length) + 1}/${FACT_OR_MYTH_ITEMS.length})
+                </span>
+              </div>
+              <h3 class="mb-2 text-base font-black text-[#241d16]">اختبر دقة المعلومة والمشهد</h3>
+              <div class="rounded-2xl border-2 border-[#ebd9bd] bg-[#f6efe2] p-4 text-sm font-extrabold leading-relaxed text-[#241d16]">
+                «${escapeHtml(fmItem.statement)}»
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-2.5">
+                <button type="button" data-fm-choice="true" class="h-btn btn-olive py-2.5 text-xs sm:text-sm">
+                  <span>✓</span>
+                  <span>حقيقة</span>
+                </button>
+                <button type="button" data-fm-choice="false" class="h-btn btn-crimson py-2.5 text-xs sm:text-sm">
+                  <span>✕</span>
+                  <span>خرافة</span>
+                </button>
+              </div>
+              <div id="fm-feedback" class="mt-3 hidden rounded-xl border-2 p-3 text-xs sm:text-sm font-extrabold"></div>
+            </div>
+            <div class="mt-4 flex justify-end border-t border-[#ebd9bd] pt-3">
+              <button type="button" id="fm-next-btn" class="h-btn btn-sand px-4 py-1.5 text-xs">
+                <span>عبارة أخرى</span>
+                <span>←</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById("mg-hint-btn").addEventListener("click", function () {
+        SoundFX.phoenix();
+        setPhoenixSpeech(`💡 تلميح العنقاء: ${currentItem.phoenixClue}`, "cheer");
+        showToast("🔥", "أعطتك العنقاء تلميحاً للملاحظة!");
+      });
+
+      container.querySelectorAll("[data-mg-opt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const picked = Number(btn.getAttribute("data-mg-opt"));
+          const fb = document.getElementById("mg-feedback");
+          fb.classList.remove("hidden");
+          if (picked === currentItem.question.correctIndex) {
+            SoundFX.success();
+            awardCompletion(currentItem.id, "مستكشف حكاوي غزة");
+            fb.className = "mt-3 rounded-xl border-2 border-[#33571d] bg-[#e6f4dd] p-3 text-xs sm:text-sm font-extrabold text-[#33571d]";
+            fb.textContent = `✓ ${currentItem.question.explain}`;
+            setPhoenixSpeech(`أحسنت! ${currentItem.question.explain}`, "cheer");
+          } else {
+            SoundFX.oops();
+            btn.classList.add("nudge-shake");
+            fb.className = "mt-3 rounded-xl border-2 border-[#b91c3c] bg-[#ffe4e9] p-3 text-xs sm:text-sm font-extrabold text-[#b91c3c]";
+            fb.textContent = `✕ حاول مرة أخرى! تلميح: ${currentItem.phoenixClue}`;
+            setPhoenixSpeech(`جرّب مرة أخرى: ${currentItem.phoenixClue}`, "idle");
+          }
+        });
+      });
+
+      document.getElementById("mg-next-btn").addEventListener("click", function () {
+        SoundFX.click();
+        state.miniGameIndex += 1;
+        renderActiveTab();
+        attachImageErrorFallbacks(container);
+      });
+
+      container.querySelectorAll("[data-fm-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const userSaidFact = btn.getAttribute("data-fm-choice") === "true";
+          const fb = document.getElementById("fm-feedback");
+          fb.classList.remove("hidden");
+          if (userSaidFact === fmItem.isFact) {
+            SoundFX.success();
+            state.points += 10;
+            persistState();
+            fb.className = "mt-3 rounded-xl border-2 border-[#33571d] bg-[#e6f4dd] p-3 text-xs sm:text-sm font-extrabold text-[#33571d]";
+            fb.textContent = `✓ إجابة دقيقة! ${fmItem.explain}`;
+            setPhoenixSpeech(fmItem.explain, "cheer");
+          } else {
+            SoundFX.oops();
+            btn.classList.add("nudge-shake");
+            fb.className = "mt-3 rounded-xl border-2 border-[#b91c3c] bg-[#ffe4e9] p-3 text-xs sm:text-sm font-extrabold text-[#b91c3c]";
+            fb.textContent = `✕ ليس تماماً! ${fmItem.explain}`;
+            setPhoenixSpeech(fmItem.explain, "idle");
+          }
+        });
+      });
+
+      document.getElementById("fm-next-btn").addEventListener("click", function () {
+        SoundFX.click();
+        state.factMythIndex += 1;
+        renderActiveTab();
+        attachImageErrorFallbacks(container);
+      });
+    }
+
+    /* =========================================================================
+       13. ITEM DETAIL & CHALLENGE MODAL
+       ========================================================================= */
+    function openItemModal(itemId) {
+      const item = getAllDiscoverables().find(function (x) { return x.id === itemId; });
+      if (!item) return;
+
+      const modal = document.getElementById("detail-modal");
+      const body = document.getElementById("modal-body");
+      document.getElementById("modal-category-pill").textContent = item.categoryLabel;
+      document.getElementById("modal-title").textContent = item.name;
+
+      const mainText =
+        item.kind === "tatreez"
+          ? state.ageMode === "explorer"
+            ? item.symbolismShort
+            : item.symbolismDetailed
+          : state.ageMode === "explorer"
+            ? item.explorerSummary
+            : item.researcherDetail;
+
+      const metaBadges = [
+        item.location ? `<span class="rounded-full bg-[#f6efe2] border border-[#d4bc92] px-2.5 py-0.5 text-[11px] font-extrabold text-[#5c5043]">📍 ${escapeHtml(item.location)}</span>` : "",
+        item.period ? `<span class="rounded-full bg-[#f6efe2] border border-[#d4bc92] px-2.5 py-0.5 text-[11px] font-extrabold text-[#5c5043]">⏳ ${escapeHtml(item.period)}</span>` : "",
+        item.defaultRef ? `<span class="rounded-full bg-[#e0f2f4] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0c4d57]" dir="ltr">🗂️ ${escapeHtml(state.archiveRefs[item.id] || item.defaultRef)}</span>` : ""
+      ].filter(Boolean).join("");
+
+      const featureList = Array.isArray(item.visualFeatures) && item.visualFeatures.length
+        ? `<div class="mt-3 flex flex-wrap gap-1.5">
+            ${item.visualFeatures.map(function (f) {
+              return `<span class="rounded-lg bg-[#fef3c7] border border-[#f3c677] px-2.5 py-1 text-[11px] font-extrabold text-[#9c5f06]">• ${escapeHtml(f)}</span>`;
+            }).join("")}
+           </div>`
+        : "";
+
+      body.innerHTML = `
+        ${renderVisualFrame(item, "h-52 sm:h-60")}
+        ${metaBadges ? `<div class="mt-3 flex flex-wrap gap-1.5">${metaBadges}</div>` : ""}
+        <p class="mt-3 text-sm sm:text-[15px] font-bold leading-relaxed text-[#241d16]">${escapeHtml(mainText)}</p>
+        ${featureList}
+
+        <div class="mt-5 rounded-2xl border-2 border-[#d4bc92] bg-[#f6efe2] p-4">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-black text-[#136f7d]">🎯 تحدي سريع</span>
+            <button type="button" id="modal-phoenix-clue-btn" class="h-btn btn-gold px-2.5 py-1 text-xs">
+              <span>🔥</span>
+              <span>اسأل العنقاء</span>
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-[#241d16]">${escapeHtml(item.question.prompt)}</p>
+          <div class="mt-2.5 space-y-2">
+            ${item.question.options.map(function (opt, idx) {
+              return `<button type="button" data-modal-opt="${idx}" class="h-btn btn-surface w-full justify-start px-3.5 py-2 text-right text-xs sm:text-sm">
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join("")}
+          </div>
+          <div id="modal-quiz-result" class="mt-3 hidden rounded-xl border-2 p-2.5 text-xs sm:text-sm font-extrabold"></div>
+        </div>
+      `;
+
+      attachImageErrorFallbacks(body);
+
+      body.querySelector("#modal-phoenix-clue-btn").addEventListener("click", function () {
+        SoundFX.phoenix();
+        setPhoenixSpeech(`💡 العنقاء: ${item.phoenixClue}`, "cheer");
+        showToast("🔥", item.phoenixClue);
+      });
+
+      body.querySelectorAll("[data-modal-opt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = Number(btn.getAttribute("data-modal-opt"));
+          const resBox = body.querySelector("#modal-quiz-result");
+          resBox.classList.remove("hidden");
+          if (idx === item.question.correctIndex) {
+            SoundFX.success();
+            awardCompletion(item.id, "حارس حكاوي غزة");
+            resBox.className = "mt-3 rounded-xl border-2 border-[#33571d] bg-[#e6f4dd] p-2.5 text-xs sm:text-sm font-extrabold text-[#33571d]";
+            resBox.textContent = `✓ ${item.question.explain}`;
+            setPhoenixSpeech(`رائع! ${item.question.explain}`, "cheer");
+            renderActiveTab();
+            attachImageErrorFallbacks(document.getElementById("view-container"));
+          } else {
+            SoundFX.oops();
+            btn.classList.add("nudge-shake");
+            resBox.className = "mt-3 rounded-xl border-2 border-[#b91c3c] bg-[#ffe4e9] p-2.5 text-xs sm:text-sm font-extrabold text-[#b91c3c]";
+            resBox.textContent = `✕ ${item.phoenixClue}`;
+            setPhoenixSpeech(`حاول مرة أخرى: ${item.phoenixClue}`, "idle");
+          }
+        });
+      });
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeItemModal() {
+      SoundFX.click();
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* =========================================================================
+       14. IMAGE ARCHIVE MAPPER MODAL HANDLERS
+       ========================================================================= */
+    function openArchiveModal() {
+      SoundFX.click();
+      const list = document.getElementById("archive-list");
+      const mediaItems = [...VERIFIED_LANDMARKS, ...TRADITIONAL_CRAFTS];
+
+      list.innerHTML = mediaItems.map(function (it) {
+        const currentVal = state.archiveRefs[it.id] || it.defaultRef || "";
+        const hasUploaded = Boolean(state.customDataUrls[it.id]);
+        return `
+        <div class="rounded-2xl border-2 border-[#d4bc92] bg-[#f6efe2] p-3">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-black text-[#241d16]">${escapeHtml(it.name)}</span>
+            ${hasUploaded ? `<span class="rounded-full bg-[#e6f4dd] px-2 py-0.5 text-[10px] font-black text-[#33571d]">صورة مرفوعة ✓</span>` : ""}
+          </div>
+          <label class="block text-[11px] font-bold text-[#5c5043] mb-1">اسم الملف أو رابط الصورة (URL):</label>
+          <input
+            type="text"
+            dir="ltr"
+            data-archive-input="${it.id}"
+            value="${escapeAttr(currentVal)}"
+            placeholder="e.g. images/IMG_0485.jpeg or https://..."
+            class="mb-2 w-full rounded-xl border-2 border-[#d4bc92] bg-[#fffdf9] px-3 py-1.5 text-xs font-bold text-[#241d16] focus:border-[#136f7d] focus:outline-none"
+          />
+          <div class="flex items-center justify-between gap-2">
+            <label class="h-btn btn-surface cursor-pointer px-2.5 py-1 text-[11px]">
+              <span>📤 رفع صورة</span>
+              <input type="file" accept="image/*" data-archive-file="${it.id}" class="hidden" />
+            </label>
+            ${
+              hasUploaded
+                ? `<button type="button" data-clear-upload="${it.id}" class="text-[11px] font-extrabold text-[#b91c3c] underline">إزالة المرفوع</button>`
+                : ""
+            }
+          </div>
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll("[data-archive-input]").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          const id = inp.getAttribute("data-archive-input");
+          state.archiveRefs[id] = inp.value.trim();
+          persistState();
+        });
+      });
+
+      list.querySelectorAll("[data-archive-file]").forEach(function (fileInp) {
+        fileInp.addEventListener("change", function () {
+          const id = fileInp.getAttribute("data-archive-file");
+          const file = fileInp.files && fileInp.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            state.customDataUrls[id] = ev.target.result;
+            if (!state.archiveRefs[id]) state.archiveRefs[id] = file.name;
+            persistState();
+            openArchiveModal();
+            showToast("🖼️", `تم ربط صورة (${file.name})!`);
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      list.querySelectorAll("[data-clear-upload]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-clear-upload");
+          delete state.customDataUrls[id];
+          persistState();
+          openArchiveModal();
+        });
+      });
+
+      const modal = document.getElementById("archive-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeArchiveModal() {
+      SoundFX.click();
+      document.querySelectorAll("#archive-list [data-archive-input]").forEach(function (inp) {
+        state.archiveRefs[inp.getAttribute("data-archive-input")] = inp.value.trim();
+      });
+      persistState();
+      const modal = document.getElementById("archive-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      renderActiveTab();
+      attachImageErrorFallbacks(document.getElementById("view-container"));
+    }
+
+    /* =========================================================================
+       15. INITIALIZATION & GLOBAL EVENT WIRING
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", function () {
+      loadSavedState();
+      refreshHUD();
+      setPhoenixSpeech(PHOENIX_QUOTES[0], "idle");
+      renderActiveTab();
+
+      document.getElementById("brand-home-btn").addEventListener("click", function () {
+        SoundFX.click();
+        state.activeTab = "landmarks";
+        renderActiveTab();
+        attachImageErrorFallbacks(document.getElementById("view-container"));
+      });
+
+      document.getElementById("phoenix-avatar-btn").addEventListener("click", function () {
+        SoundFX.phoenix();
+        phoenixQuoteCursor = (phoenixQuoteCursor + 1) % PHOENIX_QUOTES.length;
+        setPhoenixSpeech(PHOENIX_QUOTES[phoenixQuoteCursor], "cheer");
+        setTimeout(function () {
+          setPhoenixSpeech(PHOENIX_QUOTES[phoenixQuoteCursor], "idle");
+        }, 1200);
+      });
+
+      document.getElementById("mode-explorer-btn").addEventListener("click", function () {
+        SoundFX.click();
+        state.ageMode = "explorer";
+        persistState();
+        renderActiveTab();
+        attachImageErrorFallbacks(document.getElementById("view-container"));
+        setPhoenixSpeech("تم التبديل إلى وضع «مستكشف (8–11 سنة)» بشرح واضح ومباشر.", "cheer");
+      });
+
+      document.getElementById("mode-researcher-btn").addEventListener("click", function () {
+        SoundFX.click();
+        state.ageMode = "researcher";
+        persistState();
+        renderActiveTab();
+        attachImageErrorFallbacks(document.getElementById("view-container"));
+        setPhoenixSpeech("تم التبديل إلى وضع «باحث أثري (12–16 سنة)» بتفاصيل معمارية وتراثية أعمق.", "cheer");
+      });
+
+      document.querySelectorAll(".nav-tab").forEach(function (tabBtn) {
+        tabBtn.addEventListener("click", function () {
+          SoundFX.click();
+          state.activeTab = tabBtn.getAttribute("data-tab");
+          renderActiveTab();
+          attachImageErrorFallbacks(document.getElementById("view-container"));
+        });
+      });
+
+      document.getElementById("close-detail-modal").addEventListener("click", closeItemModal);
+      document.getElementById("detail-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeItemModal();
+      });
+
+      document.getElementById("open-archive-btn").addEventListener("click", openArchiveModal);
+      document.getElementById("close-archive-modal").addEventListener("click", closeArchiveModal);
+      document.getElementById("save-archive-done-btn").addEventListener("click", closeArchiveModal);
+      document.getElementById("archive-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeArchiveModal();
+      });
+
+      document.getElementById("reset-archive-links-btn").addEventListener("click", function () {
+        SoundFX.click();
+        state.archiveRefs = Object.assign({}, DEFAULT_ARCHIVE_LINKS);
+        state.customDataUrls = {};
+        persistState();
+        openArchiveModal();
+        showToast("🔄", "تمت استعادة مراجع الأرشيف الافتراضية.");
+      });
+
+      document.getElementById("toggle-sound-btn").addEventListener("click", function () {
+        SoundFX.muted = !SoundFX.muted;
+        document.getElementById("sound-icon").textContent = SoundFX.muted ? "🔇" : "🔊";
+        if (!SoundFX.muted) SoundFX.click();
+      });
+    });
+  </script>
+</body>
+</html>
